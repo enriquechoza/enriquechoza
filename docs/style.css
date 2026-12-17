@@ -1,0 +1,65 @@
+@font-face{font-family:Jersey;src:url(fonts/jersey.ttf)}@font-face{font-family:DM;src:url(fonts/dm.ttf)}
+*{box-sizing:border-box}
+:root{--ink:#191936;--paper:#fff0d1;--pop:#ff7954;scroll-behavior:smooth;scrollbar-color:#df6048 var(--ink)}
+body{margin:0;background:var(--ink);color:var(--paper);font:18px DM,sans-serif}
+::selection{background:#fe9870;color:#161431}
+a,button{color:inherit;text-decoration:none}
+button{font:inherit;background:none;border:none;cursor:pointer;padding:0}
+a:focus-visible,button:focus-visible{outline:3px dashed currentColor;outline-offset:5px}
+.hero{height:100svh;min-height:510px;position:relative;overflow:hidden;background:#ffd79f;color:var(--ink)}
+#scene,#scene canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+header,.hud,nav,footer,#sound{display:flex;align-items:center}
+header,.hud{position:absolute;left:5%;right:5%;justify-content:space-between}
+header{top:3.5%}
+nav{gap:clamp(22px,3vw,60px);font-size:17px}
+nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:6px}
+svg{fill:currentColor;width:26px;display:block}
+#night,.down{display:grid;place-items:center;min-height:44px;min-width:44px}
+#night:hover{transform:rotate(-12deg)}
+h1,h2,h3,.logo{font:400 1em/.85 Jersey,monospace;margin:0}
+.logo{font-size:54px}
+span{color:#df452d}
+.intro{position:absolute;top:20%;text-align:center;width:100%}
+h1{font-size:min(14vw,22vh);letter-spacing:-.024em}
+.intro p{font-size:clamp(18px,1.7vw,32px);margin:1.1vw 0 0;letter-spacing:-.025em}
+.hud{bottom:3.5%;color:var(--paper);font:23px Jersey}
+.down{position:absolute;left:50%;transform:translateX(-50%)}
+.down svg{width:32px}
+#sound{gap:11px;min-height:44px}
+i{height:22px;display:flex;gap:3px;align-items:center}
+b{width:3px;background:currentColor;height:6px}
+b:nth-child(even){height:14px;animation-delay:-.25s!important}
+b:nth-child(3){height:21px;animation-delay:-.45s!important}
+[aria-pressed=true] b{animation:eq .6s ease-in-out infinite alternate}
+@keyframes eq{to{transform:scaleY(.35)}}
+.night .hero{color:var(--paper);background:var(--ink)}
+.night span{color:var(--pop)}
+.wrap{width:min(1120px,87%);margin:auto;padding:clamp(76px,10vw,180px) 0}
+h2{font-size:clamp(60px,8vw,130px);margin-bottom:5vw}
+h3{font-size:clamp(38px,4vw,65px)}
+#about{background:var(--paper);color:var(--ink)}
+#about .wrap{padding-bottom:5vw}
+footer{border-top:2px solid;margin-top:10vw;padding:40px 0;gap:3vw}
+footer h3{margin-right:auto}
+footer a:last-child{font-size:30px}
+@media(max-aspect-ratio:4/5){
+.intro{top:17%}h1{font-size:min(26vw,16svh);line-height:.76;width:90%;margin:auto}.intro p{margin-top:20px;font-size:clamp(15px,4.6vw,22px)}
+}
+@media(max-width:720px){
+nav{font-size:15px;gap:4vw}.logo{font-size:42px}.hud{font-size:19px}
+footer{flex-wrap:wrap;gap:24px}footer h3{width:100%}footer a:last-child{margin-left:auto}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{animation:none!important}}
+@media(max-height:500px) and (orientation:landscape){
+.hero{min-height:340px}.intro{top:18%}.intro p{font-size:15px;margin-top:4px}
+.logo{font-size:38px}header,.hud{top:1%}.hud{top:auto;bottom:0;font-size:19px}
+}
+
+.story{display:grid;grid-template-columns:1fr 32%;align-items:center;gap:6%}
+.story p{font-size:clamp(20px,2vw,30px);line-height:1.45;letter-spacing:-.02em;margin:0}
+.story p+p{margin-top:1em}
+#cabin{width:100%;image-rendering:pixelated}
+@media(max-width:720px){
+.story{display:block}#cabin{display:block;width:55%;margin:12px auto 0}
+h2{margin-bottom:28px;text-wrap:balance}footer{margin-top:18px}
+}
